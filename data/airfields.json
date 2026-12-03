@@ -39,15 +39,15 @@
     "lon": 13.767831,
     "name": "Dresden Airport"
   },
-  "EDJA": {
-    "lat": 47.988092,
-    "lon": 10.238248,
-    "name": "Memmingen Allgau Airport"
-  },
   "EPPO": {
     "lat": 52.421598,
     "lon": 16.823359,
     "name": "Poznań-Ławica Airport"
+  },
+  "EDJA": {
+    "lat": 47.988092,
+    "lon": 10.238248,
+    "name": "Memmingen Allgau Airport"
   },
   "EPWR": {
     "lat": 51.103719,
@@ -84,6 +84,11 @@
     "lon": 10.931667,
     "name": "Augsburg Airport"
   },
+  "EPBY": {
+    "lat": 53.096802,
+    "lon": 17.977699,
+    "name": "Ignacy Jan Paderewski Bydgoszcz Airport"
+  },
   "EDLN": {
     "lat": 51.230278,
     "lon": 6.504444,
@@ -93,11 +98,6 @@
     "lat": 55.585602,
     "lon": 12.1314,
     "name": "Copenhagen Roskilde Airport"
-  },
-  "EPBY": {
-    "lat": 53.096802,
-    "lon": 17.977699,
-    "name": "Ignacy Jan Paderewski Bydgoszcz Airport"
   },
   "EDVK": {
     "lat": 51.418395,
