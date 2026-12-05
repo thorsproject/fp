@@ -1,42 +1,42 @@
 {
   "coord": {
-    "lon": 13.4,
-    "lat": 52.524
+    "lon": 13.3993,
+    "lat": 52.5202
   },
   "weather": [
     {
-      "id": 701,
-      "main": "Mist",
-      "description": "mist",
-      "icon": "50n"
+      "id": 804,
+      "main": "Clouds",
+      "description": "overcast clouds",
+      "icon": "04d"
     }
   ],
   "base": "stations",
   "main": {
-    "temp": -1.26,
-    "feels_like": -1.26,
-    "temp_min": -2.25,
-    "temp_max": -0.57,
+    "temp": -0.81,
+    "feels_like": -0.81,
+    "temp_min": -1.62,
+    "temp_max": 0.77,
     "pressure": 1039,
-    "humidity": 90,
+    "humidity": 97,
     "sea_level": 1039,
-    "grnd_level": 1034
+    "grnd_level": 1033
   },
-  "visibility": 2500,
+  "visibility": 10000,
   "wind": {
-    "speed": 0.51,
+    "speed": 1.03,
     "deg": 0
   },
   "clouds": {
     "all": 100
   },
-  "dt": 1796442689,
+  "dt": 1796474827,
   "sys": {
     "type": 2,
-    "id": 2033447,
+    "id": 2004886,
     "country": "DE",
-    "sunrise": 1796453995,
-    "sunset": 1796482458
+    "sunrise": 1796453994,
+    "sunset": 1796482459
   },
   "timezone": 3600,
   "id": 6545310,
