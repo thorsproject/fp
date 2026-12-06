@@ -8,32 +8,32 @@
       "id": 701,
       "main": "Mist",
       "description": "mist",
-      "icon": "50d"
+      "icon": "50n"
     }
   ],
   "base": "stations",
   "main": {
-    "temp": -0.75,
-    "feels_like": -3.98,
-    "temp_min": -1.99,
-    "temp_max": -0.38,
-    "pressure": 1039,
-    "humidity": 98,
-    "sea_level": 1039,
-    "grnd_level": 1034
+    "temp": -1.95,
+    "feels_like": -5.93,
+    "temp_min": -2.69,
+    "temp_max": -0.9,
+    "pressure": 1040,
+    "humidity": 89,
+    "sea_level": 1040,
+    "grnd_level": 1035
   },
-  "visibility": 2300,
+  "visibility": 3600,
   "wind": {
-    "speed": 2.57,
-    "deg": 280
+    "speed": 3.09,
+    "deg": 260
   },
   "clouds": {
     "all": 100
   },
-  "dt": 1796555352,
+  "dt": 1796585982,
   "sys": {
     "type": 2,
-    "id": 2046254,
+    "id": 2033447,
     "country": "DE",
     "sunrise": 1796540469,
     "sunset": 1796568830
