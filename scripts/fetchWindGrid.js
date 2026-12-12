@@ -86,7 +86,17 @@ async function fetchChunk(points, attempt = 1) {
     `&temperature_unit=celsius` +
     `&timezone=GMT`;
 
-  const res = await fetch(url);
+  let res;
+  try {
+    res = await fetch(url);
+  } catch (err) {
+    if (attempt >= 5) throw err;
+
+    const waitMs = Math.min(attempt * 5000, 15000);
+    console.log(`Netzwerkfehler – warte ${waitMs / 1000}s, Versuch ${attempt + 1}/5`);
+    await sleep(waitMs);
+    return fetchChunk(points, attempt + 1);
+  }
 
   if (res.status === 429) {
     const txt = await res.text().catch(() => "");
