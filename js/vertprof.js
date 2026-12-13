@@ -37,7 +37,7 @@ export async function showVerticalProfilePopup(map, latlng) {
   const windGrid = getWindGrid();
   if (!windGrid?.levels) return;
 
-  const levelsOrder = ["SFC", "25", "50", "100", "180"];
+  const levelsOrder = ["SFC", "25", "50", "80", "100", "180"];
 
   const rows = levelsOrder.map((lvl) => {
     const pts = windGrid.levels[lvl] || [];

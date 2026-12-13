@@ -121,10 +121,11 @@ function formatTempAviation(t) {
 
 function createWindBarb(speedKts, deg, tempC, zoom) {
   const scale = scaleByZoom(zoom);
+  const roundedKts = Math.round(speedKts / 5) * 5;
 
-  const fullTriangles = Math.floor(speedKts / 50);
-  const fullBars = Math.floor((speedKts % 50) / 10);
-  const halfBars = Math.floor(((speedKts % 50) % 10) / 5);
+  const fullTriangles = Math.floor(roundedKts / 50);
+  const fullBars = Math.floor((roundedKts % 50) / 10);
+  const halfBars = Math.floor(((roundedKts % 50) % 10) / 5);
 
   let parts = "";
   let y = 0;
