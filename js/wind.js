@@ -53,8 +53,8 @@ export async function drawWindBarbsViewport({ map, windLayer, selectedWindLevel 
 
     const svgIcon = L.divIcon({
       className: "",
-      iconSize: [60, 100],
-      iconAnchor: [30, 17],
+      iconSize: [60, 60],
+      iconAnchor: [30, 30],
       html: createWindBarb(speedKts, p.deg, p.temp, zoom),
     });
 
@@ -202,10 +202,8 @@ function createWindBarb(speedKts, deg, tempC, zoom) {
     `
     : "";
 
-  const size = 120 * scale;
-
   return `
-    <svg width="60" height="100" viewBox="-55 -30 110 180">
+    <svg width="60" height="60" viewBox="-100 -100 200 200">
       ${tempSvg}
       <g transform="rotate(${deg},0,0) translate(0,${-stemLength})">
         ${parts}
