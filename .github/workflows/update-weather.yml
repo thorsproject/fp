@@ -26,22 +26,18 @@ jobs:
           node-version: '20'
 
       - name: Install dependencies
-        run: npm install node-fetch@2
 
       - name: Fetch weather data
         run: |
-          node scripts/fetchWeather.js
-          node scripts/fetchWindGrid.js
-          node scripts/buildAirfieldsFromOurAirports.js
-          node scripts/buildAlternatesFromCsv.js
-        env:
-          OPENWEATHER_KEY: ${{ secrets.OPENWEATHER_KEY }}
+          node scripts/fetchWindGrid.js || true
+          node scripts/buildAirfieldsFromOurAirports.js || true
+          node scripts/buildAlternatesFromCsv.js || true
 
       - name: Commit and push JSON
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add data/weather.json data/windgrid.json data/airfields.json data/airfields_missing.txt data/alternates.json data/alternates_missing.txt
+          git add data/windgrid.json data/airfields.json data/airfields_missing.txt data/alternates.json data/alternates_missing.txt
           git diff --cached --quiet || git commit -m "Update weather data"
           git push
