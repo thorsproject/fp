@@ -8,38 +8,38 @@
       "id": 600,
       "main": "Snow",
       "description": "light snow",
-      "icon": "13d"
+      "icon": "13n"
     }
   ],
   "base": "stations",
   "main": {
-    "temp": 1.42,
-    "feels_like": -3.48,
-    "temp_min": 0.65,
-    "temp_max": 2.27,
+    "temp": -1.12,
+    "feels_like": -3.1,
+    "temp_min": -2.25,
+    "temp_max": 0.46,
     "pressure": 1013,
-    "humidity": 78,
+    "humidity": 86,
     "sea_level": 1013,
     "grnd_level": 1008
   },
   "visibility": 10000,
   "wind": {
-    "speed": 5.66,
-    "deg": 260
+    "speed": 1.54,
+    "deg": 210
   },
   "snow": {
-    "1h": 0.24
+    "1h": 0.15
   },
   "clouds": {
-    "all": 0
+    "all": 20
   },
-  "dt": 1797075361,
+  "dt": 1797132710,
   "sys": {
     "type": 2,
     "id": 2033447,
     "country": "DE",
-    "sunrise": 1797059279,
-    "sunset": 1797087133
+    "sunrise": 1797145738,
+    "sunset": 1797173529
   },
   "timezone": 3600,
   "id": 6545310,
