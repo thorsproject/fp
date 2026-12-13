@@ -37,6 +37,27 @@ function initTileToggle({ map, buttonId, layer, defaultOn = false }) {
   });
 }
 
+async function getLatestRadarTileUrl() {
+  const response = await fetch(
+    "https://api.rainviewer.com/public/weather-maps.json",
+    { cache: "no-store" }
+  );
+
+  if (!response.ok) {
+    throw new Error(`RainViewer metadata failed: ${response.status}`);
+  }
+
+  const metadata = await response.json();
+  const latestPath = metadata?.radar?.past?.at(-1)?.path;
+
+  if (!latestPath) {
+    throw new Error("RainViewer has no current radar timestamp");
+  }
+
+  const host = metadata.host || "https://tilecache.rainviewer.com";
+  return `${host}${latestPath}/256/{z}/{x}/{y}/2/1_1.png`;
+}
+
 export async function createMap() {
   if (mapInstance) {
     setTimeout(() => mapInstance.invalidateSize(), 0);
@@ -71,8 +92,9 @@ export async function createMap() {
   );
 
   // ---------- Radar ----------
+  const radarTileUrl = await getLatestRadarTileUrl();
   radarTiles = L.tileLayer(
-    "https://tilecache.rainviewer.com/v2/radar/latest/256/{z}/{x}/{y}/2/1_1.png",
+    radarTileUrl,
     {
       pane: "radarPane",
       opacity: 0.42,
