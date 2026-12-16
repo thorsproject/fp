@@ -389,6 +389,7 @@ Mögliche nächste Verbesserungen:
 # Ende state.md
 
 # Standard-Workflow zum Ändern der Config
+Passwort ist im Passwortmanager gespeichert.
   * Schritt 1 — config.enc → config.json entschlüsseln
     - Im Local-Ordner:
         FP_CONFIG_PASS="xxx" node tools/config-crypto.mjs dec data/config.enc data/config.json
@@ -400,7 +401,7 @@ Mögliche nächste Verbesserungen:
 
   * Schritt 3 — wieder verschlüsseln
     - Im Local-Ordner:
-        FP_CONFIG_PASS="team2026" node tools/config-crypto.mjs enc data/config.json data/config.enc
+        FP_CONFIG_PASS="xxx" node tools/config-crypto.mjs enc data/config.json data/config.enc
 
   * Schritt 4 — nur config.enc committen
     - git add data/config.enc
