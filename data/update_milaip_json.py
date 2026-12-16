@@ -5,6 +5,7 @@ Update airfields_mil.json from a text-based MIL AIP PDF.
 What it does
 ------------
 - Reads a local or remote PDF (single combined PDF or a per-airport extract)
+- Updates the JSON validity dates from the DFS PDF filename/URL
 - Searches the PDF for ICAOs already present in the JSON
 - Extracts runway/TORA/LDA data with regex patterns tuned for MIL AIP tables
 - Updates only RWYs/TORA/LDA for matching airfields
@@ -27,13 +28,21 @@ import sys
 import tempfile
 import urllib.request
 from dataclasses import dataclass
+from datetime import date
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
+from urllib.parse import unquote
 
 from pypdf import PdfReader
 
 
 RWY_RE = re.compile(r"^(0?[1-9]|[12][0-9]|3[0-6])([LCR])?$")
+MIL_AIP_FILENAME_RE = re.compile(
+    r"ET_MILAIP-\d{4}-\d{1,2}_"
+    r"(?P<valid_from>20\d{2}-\d{2}-\d{2})_"
+    r"(?P<valid_to>20\d{2}-\d{2}-\d{2})_(?:en|de)\.pdf",
+    re.IGNORECASE,
+)
 
 
 @dataclass
@@ -70,6 +79,24 @@ def read_pdf_text(pdf_path: Path) -> List[str]:
     return pages
 
 
+def extract_validity_period(pdf_source: str) -> Tuple[str, str]:
+    source = unquote(pdf_source)
+    match = MIL_AIP_FILENAME_RE.search(source)
+    if not match:
+        raise ValueError(
+            "Could not determine validity period. Use the original DFS filename "
+            "(ET_MILAIP-..._YYYY-MM-DD_YYYY-MM-DD_en.pdf) or provide --validity-source."
+        )
+
+    start = date.fromisoformat(match.group("valid_from"))
+    end = date.fromisoformat(match.group("valid_to"))
+
+    if end < start:
+        raise ValueError(f"Invalid MIL AIP validity period: {start} to {end}")
+
+    return start.isoformat(), end.isoformat()
+
+
 def maybe_download(source: str) -> Path:
     if re.match(r"^https?://", source, flags=re.I):
         fd, tmp_name = tempfile.mkstemp(suffix=".pdf")
@@ -96,6 +123,23 @@ def save_json_payload(path: Path, wrapper: dict, airfields: List[dict], kind: st
         payload = dict(wrapper)
         payload["airfields"] = airfields
     path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def update_validity_period(wrapper: dict, kind: str, valid_from: str, valid_to: str) -> None:
+    if kind != "object":
+        print(
+            "WARN: validity dates cannot be stored in a top-level JSON list.",
+            file=sys.stderr,
+        )
+        return
+
+    meta = wrapper.get("meta")
+    if not isinstance(meta, dict):
+        meta = {}
+        wrapper["meta"] = meta
+
+    meta["validFrom"] = valid_from
+    meta["validTo"] = valid_to
 
 
 def canonical_rwy(value: str) -> Optional[str]:
@@ -349,6 +393,10 @@ def update_airfields(airfields: List[dict], all_pages: List[str], overwrite_part
 def main() -> int:
     p = argparse.ArgumentParser(description="Update MIL airfields JSON from MIL AIP PDF")
     p.add_argument("--pdf", required=True, help="Path or URL to a MIL AIP PDF")
+    p.add_argument(
+        "--validity-source",
+        help="Original DFS filename/URL if --pdf points to a renamed PDF",
+    )
     p.add_argument("--json", required=True, help="Path to airfields_mil.json")
     p.add_argument("--out", help="Optional output path; defaults to in-place update")
     p.add_argument(
@@ -364,9 +412,12 @@ def main() -> int:
 
     wrapper, airfields, kind = load_json_payload(json_path)
     all_pages = read_pdf_text(pdf_path)
+    valid_from, valid_to = extract_validity_period(args.validity_source or args.pdf)
+    update_validity_period(wrapper, kind, valid_from, valid_to)
     airfields, logs = update_airfields(airfields, all_pages, overwrite_partial=args.overwrite_partial)
     save_json_payload(out_path, wrapper, airfields, kind)
 
+    print(f"MIL AIP validity: {valid_from} to {valid_to}")
     print(f"Written: {out_path}")
     print("\n".join(logs))
     return 0
