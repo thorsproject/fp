@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import sys
 import tempfile
@@ -122,7 +123,21 @@ def save_json_payload(path: Path, wrapper: dict, airfields: List[dict], kind: st
     else:
         payload = dict(wrapper)
         payload["airfields"] = airfields
-    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    with tempfile.NamedTemporaryFile(
+        mode="w",
+        encoding="utf-8",
+        dir=path.parent,
+        delete=False,
+    ) as temporary_file:
+        temporary_file.write(json.dumps(payload, ensure_ascii=False, indent=2) + "\n")
+        temporary_path = Path(temporary_file.name)
+
+    try:
+        os.replace(temporary_path, path)
+    except Exception:
+        temporary_path.unlink(missing_ok=True)
+        raise
 
 
 def update_validity_period(wrapper: dict, kind: str, valid_from: str, valid_to: str) -> None:
@@ -404,6 +419,11 @@ def main() -> int:
         action="store_true",
         help="If set, missing extracted values may be written as 0 in new runway rows",
     )
+    p.add_argument(
+        "--require-all-airfields",
+        action="store_true",
+        help="Fail without writing output if runway data is not found for every listed airfield",
+    )
     args = p.parse_args()
 
     pdf_path = maybe_download(args.pdf)
@@ -415,6 +435,28 @@ def main() -> int:
     valid_from, valid_to = extract_validity_period(args.validity_source or args.pdf)
     update_validity_period(wrapper, kind, valid_from, valid_to)
     airfields, logs = update_airfields(airfields, all_pages, overwrite_partial=args.overwrite_partial)
+
+    if args.require_all_airfields:
+        expected = {
+            str(ap.get("ICAO") or "").strip().upper()
+            for ap in airfields
+            if str(ap.get("ICAO") or "").strip()
+        }
+        if not expected:
+            raise RuntimeError("Refusing to write MIL AIP update: no airfields found in JSON.")
+
+        updated = {
+            match.group(1)
+            for log in logs
+            if (match := re.match(r"^([A-Z0-9]{4}): updated \d+ runway entries$", log))
+        }
+        missing = sorted(expected - updated)
+        if missing:
+            raise RuntimeError(
+                "Refusing to write incomplete MIL AIP update; no usable runway data for: "
+                + ", ".join(missing)
+            )
+
     save_json_payload(out_path, wrapper, airfields, kind)
 
     print(f"MIL AIP validity: {valid_from} to {valid_to}")
