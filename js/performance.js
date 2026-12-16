@@ -180,7 +180,7 @@ function applyMilValidTo() {
     return;
   }
 
-  el.textContent = `MIL gültig bis: ${formatIsoDateDE(validTo)}`;
+  el.textContent = `MIL-Daten gültig bis: ${formatIsoDateDE(validTo)}`;
 }
 // ---------- Ende AIRAC Daten ---------
 
