@@ -34,15 +34,15 @@
     "lon": 12.232705,
     "name": "Leipzig/Halle Airport"
   },
-  "EDDC": {
-    "lat": 51.134123,
-    "lon": 13.767831,
-    "name": "Dresden Airport"
-  },
   "EPPO": {
     "lat": 52.421598,
     "lon": 16.823359,
     "name": "Poznań-Ławica Airport"
+  },
+  "EDDC": {
+    "lat": 51.134123,
+    "lon": 13.767831,
+    "name": "Dresden Airport"
   },
   "EDJA": {
     "lat": 47.988092,
