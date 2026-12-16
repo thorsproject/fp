@@ -391,7 +391,7 @@ Mögliche nächste Verbesserungen:
 # Standard-Workflow zum Ändern der Config
   * Schritt 1 — config.enc → config.json entschlüsseln
     - Im Local-Ordner:
-        FP_CONFIG_PASS="team2026" node tools/config-crypto.mjs dec data/config.enc data/config.json
+        FP_CONFIG_PASS="xxx" node tools/config-crypto.mjs dec data/config.enc data/config.json
         Ergebnis: Ok: decrypted data/config.enc -> data/config.json
         Jetzt hast du wieder die editierbare Klartext-Datei: data/config.json
 
@@ -413,8 +413,8 @@ Mögliche nächste Verbesserungen:
 
   * Merksatz
     - decrypt → edit → encrypt → commit → push
-FP_CONFIG_PASS="team2026" node tools/config-crypto.mjs enc data/config.json data/config.enc
-FP_CONFIG_PASS="team2026" node tools/config-crypto.mjs dec data/config.enc data/config.json
+FP_CONFIG_PASS="xxx" node tools/config-crypto.mjs enc data/config.json data/config.enc
+FP_CONFIG_PASS="xxx" node tools/config-crypto.mjs dec data/config.enc data/config.json
 
 # Standard-Workflow zum Aktualisieren der MilAip
   * Schritt 1 — MilAip von ForeFlight herunterladen und umbenennen
