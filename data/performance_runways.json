@@ -2,10 +2,10 @@
   "_meta": {
     "source": "DFS AIP",
     "amendment": 9999,
-    "amendment_date": "22 DEC 2026",
+    "amendment_date": "23 DEC 2026",
     "airac_effective": "2026-11-26",
     "airac_valid_until": "2026-12-23",
-    "generated_at": "2026-12-22T08:51:26.608Z",
+    "generated_at": "2026-12-23T08:45:38.786Z",
     "airport_dataset": "ED_AirportHeliport_2026-11-26_2026-11-26_snapshot.xml",
     "runway_dataset": "ED_Runway_2026-11-26_2026-11-26_snapshot.xml"
   },
