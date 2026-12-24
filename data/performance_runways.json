@@ -2,12 +2,12 @@
   "_meta": {
     "source": "DFS AIP",
     "amendment": 9999,
-    "amendment_date": "23 DEC 2026",
-    "airac_effective": "2026-11-26",
-    "airac_valid_until": "2026-12-23",
-    "generated_at": "2026-12-23T08:45:38.786Z",
-    "airport_dataset": "ED_AirportHeliport_2026-11-26_2026-11-26_snapshot.xml",
-    "runway_dataset": "ED_Runway_2026-11-26_2026-11-26_snapshot.xml"
+    "amendment_date": "24 DEC 2026",
+    "airac_effective": "2026-12-24",
+    "airac_valid_until": "2027-01-20",
+    "generated_at": "2026-12-24T08:49:52.268Z",
+    "airport_dataset": "ED_AirportHeliport_2026-12-24_2026-12-24_snapshot.xml",
+    "runway_dataset": "ED_Runway_2026-12-24_2026-12-24_snapshot.xml"
   },
   "EDVE": {
     "name": "Braunschweig-Wolfsburg Airport",
