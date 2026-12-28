@@ -119,13 +119,6 @@ function applyPerformanceFormattingNow() {
 }
 
 // ---------- helpers ----------
-function formatDateDE(isoDate) {
-  if (!isoDate) return "";
-  const d = new Date(`${isoDate}T00:00:00`);
-  if (Number.isNaN(d.getTime())) return isoDate;
-  return d.toLocaleDateString("de-DE");
-}
-
 function todayIsoLocal() {
   const d = new Date();
   const y = d.getFullYear();
@@ -155,7 +148,7 @@ function syncAiracHeader() {
     return;
   }
 
-  el.textContent = `AIRAC-Daten gültig bis: ${formatDateDE(validUntil)}`;
+  el.textContent = `AIRAC-Daten gültig bis: ${formatIsoDateDE(validUntil)}`;
 }
 
 function formatIsoDateDE(value) {
