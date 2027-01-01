@@ -175,10 +175,14 @@
 
 #lfzRows label {
   display: grid;
-  grid-template-columns: 10ch auto minmax(0, 9ch);
+  grid-template-columns: 9ch max-content minmax(0, 9ch);
   align-items: center;
   gap: 6px;
   font-weight: 600;
+}
+
+#lfzRows label > span {
+  justify-self: end;
 }
 
 #lfzRows input {
