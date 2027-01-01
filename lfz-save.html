@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src https://api.github.com; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+  <title>LFZ-Callsigns bestätigen</title>
+  <style>
+    body { font: 16px/1.5 system-ui,sans-serif; background:#141c25; color:#edf3fa; margin:5vh auto; max-width:34rem; padding:1rem }
+    h1 { font-size:1.55rem }
+    a { color:#80d9ff }
+    li { padding:.3rem; font-variant-numeric:tabular-nums }
+    input,button { display:block; font:inherit; border-radius:.4rem; border:0; padding:.6rem; margin:.6rem 0 1rem }
+    input { width:100%; box-sizing:border-box }
+    button { background:#80d9ff; cursor:pointer }
+  </style>
+  <script type="module" src="js/lfz_save.js"></script>
+</head>
+<body>
+  <h1>LFZ-Callsigns bestätigen</h1>
+  <p>Diese Änderungen werden im öffentlichen Repository <strong>thorsproject/fp</strong> auf main für alle gespeichert.</p>
+  <ul id="changes"></ul>
+  <form hidden autocomplete="off">
+    <p>Verwende ein kurz gültiges, persönliches <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noreferrer">Fine-grained Token</a> nur für dieses Repository mit „Contents – Read and write“. Diese Berechtigung gilt für den gesamten Repository-Inhalt.</p>
+    <p>Die App sendet das Token nur an GitHub und speichert es nicht.</p>
+    <label>GitHub-Token
+      <input type="password" required autocomplete="off" spellcheck="false">
+    </label>
+    <button type="submit">Für alle speichern</button>
+  </form>
+  <p role="status">Lade GitHub-Stand …</p>
+</body>
+</html>

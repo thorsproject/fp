@@ -386,7 +386,7 @@ map.on("click", (e) => {
   // ---------- Init modules ----------
   initNotams();
   initDateInput();
-  initLFZ();
+  await initLFZ();
   initLegActivation({
     onChange: () => {
       updateLegMarkers(map);

@@ -1,23 +1,4 @@
-// ------------------ LFZ / CALL SIGN ------------------
-function getLFZ() {
-  return JSON.parse(localStorage.getItem("lfzData") ||
-    JSON.stringify([
-      {name:"D-GBRE", cs:"GAF513"},
-      {name:"D-GFRA", cs:"GAF514"},
-      {name:"D-GGYR", cs:"GAF512"},
-      {name:"D-GMUC", cs:"GAF515"},
-      {name:"D-GPHX", cs:"GAF516"},
-      {name:"D-GRLG", cs:"GAF517"},
-      {name:"D-GVIE", cs:"GAF510"},
-      {name:"D-GVRB", cs:"GAF518"},
-      {name:"D-GZAD", cs:"GAF511"},
-      {name:"D-GZRH", cs:"GAF519"},
-      {name:"D-3A120", cs:"GAF512"},
-      {name:"D-3A121", cs:"GAF512"},
-      {name:"D-3A146", cs:"GAF512"}
-    ])
-  );
-}
+import { registrations, readCallsigns, validate } from "./lfz_store.js";
 
 function getTAC() {
   return JSON.parse(localStorage.getItem("tacData") ||
@@ -25,7 +6,7 @@ function getTAC() {
   );
 }
 
-function initLFZSettings(updateCallSign) {
+function initLFZSettings(aircraft, warning, updateCallSign) {
   const form = document.getElementById("settingsLFZ");
   if (!form) return;
 
@@ -43,18 +24,20 @@ function initLFZSettings(updateCallSign) {
 
   const rows = form.querySelector("#lfzRows");
   const status = form.querySelector('[role="status"]');
-  const aircraft = getLFZ();
+  status.textContent = warning;
+  form.querySelector("button[type=submit]").disabled = !aircraft[0].cs;
   const inputs = aircraft.map(({ name, cs }) => {
     const row = document.createElement("label");
     const registration = document.createElement("span");
     registration.textContent = name;
     const input = document.createElement("input");
+    input.disabled = !cs;
     input.className = "c-input";
     input.inputMode = "numeric";
     input.pattern = "[0-9]+";
     input.required = true;
     input.title = "Bitte nur Ziffern eingeben";
-    input.value = cs.replace(/^GAF/, "");
+    input.value = cs.slice(3);
     row.append(registration, "GAF", input);
     rows.append(row);
     return input;
@@ -65,33 +48,73 @@ function initLFZSettings(updateCallSign) {
   });
   form.addEventListener("submit", (event) => {
     event.preventDefault();
-    const updated = aircraft.map((lfz, i) => ({
-      ...lfz,
-      cs: "GAF" + inputs[i].value,
-    }));
-    try {
-      localStorage.setItem("lfzData", JSON.stringify(updated));
-    } catch {
-      status.textContent = "Speichern fehlgeschlagen. Bitte Browserspeicher prüfen.";
+    const changes = {};
+    aircraft.forEach(({ name, cs }, i) => {
+      const next = "GAF" + inputs[i].value;
+      if (next !== cs) changes[name] = [cs, next];
+    });
+    if (!Object.keys(changes).length) {
+      status.textContent = "Keine Änderungen";
       return;
     }
-    updateCallSign();
-    status.textContent = "Gespeichert";
+    const target = new URL("lfz-save.html", document.baseURI);
+    target.hash = encodeURIComponent(JSON.stringify(changes));
+    window.open(target, "_blank", "noopener,noreferrer");
+    status.textContent = "Bitte im neuen Tab bestätigen.";
   });
+
+  // Erst nach erfolgreichem Commit die Eingaben übernehmen.
+  if ("BroadcastChannel" in window) {
+    const channel = new BroadcastChannel("fp-lfz");
+    channel.onmessage = ({ data }) => {
+      if (!validate(data)) return;
+      const conflict = aircraft.some(({ name, cs }, i) => {
+        const draft = "GAF" + inputs[i].value;
+        return draft !== cs && data[name] !== cs && draft !== data[name];
+      });
+      if (conflict) {
+        status.textContent = "Abweichender Stand. Bitte App neu laden und Änderungen prüfen.";
+        return;
+      }
+      aircraft.forEach((lfz, i) => {
+        if (inputs[i].value === lfz.cs.slice(3)) inputs[i].value = data[lfz.name].slice(3);
+        lfz.cs = data[lfz.name];
+      });
+      const dirty = aircraft.some(({ cs }, i) => inputs[i].value !== cs.slice(3));
+      status.textContent = dirty ? "Weitere Änderungen noch nicht gespeichert" : "Auf GitHub gespeichert";
+      updateCallSign();
+    };
+  }
 }
 
-export function initLFZ() {
-
+export async function initLFZ() {
   const lfzSelect = document.getElementById("lfzSelect");
   const tacSelect = document.getElementById("tacSelect");
   const callSignDisplay = document.getElementById("callSignDisplay");
 
   if (!lfzSelect || !tacSelect || !callSignDisplay) return;
 
+  let values;
+  let warning = "";
+  try {
+    values = (await readCallsigns()).values;
+  } catch {
+    try {
+      values = await (await fetch("data/lfz.json", { cache: "no-store", signal: AbortSignal.timeout(6000) })).json();
+      if (!validate(values)) throw new Error();
+      warning = "Stand der Website. GitHub-Version konnte nicht geprüft werden.";
+    } catch {
+      values = null;
+      warning = "Callsigns nicht verfügbar. Bitte Seite neu laden.";
+    }
+  }
+  // Gespeicherte Flugpläne verwenden die Position in dieser Liste.
+  const aircraft = registrations.map(name => ({ name, cs: values?.[name] ?? "" }));
+
   function loadLFZ(){
     lfzSelect.innerHTML = "<option value=''>-- wählen --</option>";
 
-    getLFZ().forEach((l, i) => {
+    aircraft.forEach((l, i) => {
       const opt = document.createElement("option");
       opt.value = i;
       opt.textContent = l.name;
@@ -115,14 +138,13 @@ export function initLFZ() {
     const tacVal = tacSelect.value;
     const lfzVal = lfzSelect.value;
 
-    const lfzData = getLFZ();
     const tacData = getTAC();
 
     if (tacVal !== "") {
       callSignDisplay.textContent = tacData[tacVal];
     }
     else if (lfzVal !== "") {
-      callSignDisplay.textContent = lfzData[lfzVal].cs;
+      callSignDisplay.textContent = aircraft[lfzVal].cs || "GAF fehlt";
     }
     else {
       callSignDisplay.textContent = "";
@@ -135,5 +157,5 @@ export function initLFZ() {
   loadLFZ();
   loadTAC();
   updateCallSign();
-  initLFZSettings(updateCallSign);
+  initLFZSettings(aircraft, warning, updateCallSign);
 }
