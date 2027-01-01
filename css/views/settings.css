@@ -177,12 +177,12 @@
   display: grid;
   grid-template-columns: 9ch max-content minmax(0, 9ch);
   align-items: center;
-  gap: 6px;
+  column-gap: 20px;
   font-weight: 600;
 }
 
 #lfzRows label > span {
-  justify-self: end;
+  text-align: left;
 }
 
 #lfzRows input {
