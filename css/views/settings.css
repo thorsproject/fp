@@ -169,7 +169,7 @@
 
 #lfzRows {
   display: grid;
-  gap: 20px;
+  gap: 6px;
   margin: 12px 0;
 }
 
@@ -177,7 +177,7 @@
   display: grid;
   grid-template-columns: 9ch max-content minmax(0, 9ch);
   align-items: center;
-  gap: 20px;
+  gap: 6px;
   font-weight: 600;
 }
 
