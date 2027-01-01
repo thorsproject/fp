@@ -3,9 +3,13 @@
   <div class="c-panel c-panel--stack">
     <div class="c-panel__head">
       <h2 class="c-title">Settings</h2>
+      <div class="settings-tabs" role="group" aria-label="Einstellungen">
+        <button type="button" class="c-btn c-tab is-active" aria-controls="settingsGeneral" aria-pressed="true">Allgemein</button>
+        <button type="button" class="c-btn c-tab" aria-controls="settingsLFZ" aria-pressed="false">LFZ-Callsigns</button>
+      </div>
     </div>
 
-    <div class="c-panel__body">
+    <div class="c-panel__body" id="settingsGeneral">
       <!-- PASSWORT -->
       <div class="cg-row cg-row--config">
         <div class="cg-item">Passwort (Config)</div>
@@ -75,5 +79,12 @@
         <div class="cg-status"></div>
       </div>
     </div>
+
+    <form class="c-panel__body" id="settingsLFZ" hidden autocomplete="off">
+      <p>Nur die Ziffern eingeben. Die Callsigns werden in diesem Browser gespeichert.</p>
+      <div id="lfzRows"></div>
+      <button type="submit" class="c-btn">Callsigns speichern</button>
+      <span role="status"></span>
+    </form>
   </div>
 </div>

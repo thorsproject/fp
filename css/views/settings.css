@@ -16,7 +16,7 @@
 /* =========================
    SETTINGS GRID
    ========================= */
-#view-settings .c-panel__body{
+#settingsGeneral:not([hidden]){
   display: grid;
   gap: 0;
 }
@@ -158,4 +158,34 @@
   #view-settings .cg-status{
     grid-column: 2 / -1;
   }
+}
+
+.settings-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: var(--space-md);
+}
+
+#lfzRows {
+  display: grid;
+  gap: 6px;
+  margin: 12px 0;
+}
+
+#lfzRows label {
+  display: grid;
+  grid-template-columns: 10ch auto minmax(0, 9ch);
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+
+#lfzRows input {
+  width: 100%;
+  min-width: 0;
+}
+
+#settingsLFZ [role="status"] {
+  margin-left: 8px;
 }

@@ -25,6 +25,61 @@ function getTAC() {
   );
 }
 
+function initLFZSettings(updateCallSign) {
+  const form = document.getElementById("settingsLFZ");
+  if (!form) return;
+
+  const tabs = document.querySelectorAll(".settings-tabs button");
+  for (const tab of tabs) {
+    tab.addEventListener("click", () => {
+      for (const button of tabs) {
+        const active = button === tab;
+        button.classList.toggle("is-active", active);
+        button.setAttribute("aria-pressed", String(active));
+        document.getElementById(button.getAttribute("aria-controls")).hidden = !active;
+      }
+    });
+  }
+
+  const rows = form.querySelector("#lfzRows");
+  const status = form.querySelector('[role="status"]');
+  const aircraft = getLFZ();
+  const inputs = aircraft.map(({ name, cs }) => {
+    const row = document.createElement("label");
+    const registration = document.createElement("span");
+    registration.textContent = name;
+    const input = document.createElement("input");
+    input.className = "c-input";
+    input.inputMode = "numeric";
+    input.pattern = "[0-9]+";
+    input.required = true;
+    input.title = "Bitte nur Ziffern eingeben";
+    input.value = cs.replace(/^GAF/, "");
+    row.append(registration, "GAF", input);
+    rows.append(row);
+    return input;
+  });
+
+  form.addEventListener("input", () => {
+    status.textContent = "Noch nicht gespeichert";
+  });
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const updated = aircraft.map((lfz, i) => ({
+      ...lfz,
+      cs: "GAF" + inputs[i].value,
+    }));
+    try {
+      localStorage.setItem("lfzData", JSON.stringify(updated));
+    } catch {
+      status.textContent = "Speichern fehlgeschlagen. Bitte Browserspeicher prüfen.";
+      return;
+    }
+    updateCallSign();
+    status.textContent = "Gespeichert";
+  });
+}
+
 export function initLFZ() {
 
   const lfzSelect = document.getElementById("lfzSelect");
@@ -80,4 +135,5 @@ export function initLFZ() {
   loadLFZ();
   loadTAC();
   updateCallSign();
+  initLFZSettings(updateCallSign);
 }
